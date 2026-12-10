@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #222;
+        font-family: Arial, sans-serif;
+        transition: background-color 0.3s ease;
+    }
+
+    .chat-bubble {
+        width: 350px;
+        padding: 20px;
+        background: #444;
+        border-radius: 25px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    }
+
+    input {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        outline: none;
+        border-radius: 15px;
+        background: #eee;
+        color: #111;
+        font-size: 16px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="chat-bubble">
+    <input
+        type="text"
+        id="message"
+        placeholder="Entre le code..."
+        autocomplete="off"
+    >
+</div>
+
+<script>
+    const input = document.getElementById("message");
+
+    const motsAutorises = [
+        "Bay Adelaide Centre, 333 Bay St., Toronto, ON M5H 2R2, Canada",
+        "333 Bay Street",
+	"Bay Adelaide Centre",
+	"33 Bay St.",
+	"Bay Adelaide Centre, 333 Bay St.",
+	"Toronto",
+	"Suits",
+	"suits"
+    ];
+
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+
+            const texte = input.value.toLowerCase();
+
+            const mots = texte.match(/[\p{L}\p{N}]+/gu) || [];
+
+            const resultat = mots.some(mot =>
+                motsAutorises.some(autorise =>
+                    mot === autorise.toLowerCase()
+                )
+            );
+
+            if (resultat) {
+                document.body.style.backgroundColor = "green";
+                document.body.innerHTML = `
+                    <h1 style="
+                        color: black;
+                        font-family: Arial;
+                        font-size: 45px;
+                        text-align: center;
+                    ">
+                        oui oui baguette
+                    </h1>
+                `;
+            } else {
+                document.body.style.backgroundColor = "red";
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
